@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mel Valverde • Autora de Dark Romance</title>
+
+  <!-- Metadados para compartilhamento (WhatsApp, Instagram, TikTok) -->
+  <meta name="description" content="Explore os livros de Dark Romance de Mel Valverde na Amazon e Kindle. Obsessão, poder e amores proibidos." />
+  <meta name="theme-color" content="#080609" />
+  <meta property="og:title" content="Mel Valverde • Dark Romance" />
+  <meta property="og:description" content="Obsessão, poder e amores proibidos. Leia os livros de Mel Valverde na Amazon e Kindle." />
+  <meta property="og:image" content="monograma.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fontes elegantes e leves com display=swap para carregamento instantâneo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080609',
+            velvet: '#120b10',
+            crimson: '#5c0f22',
+            blood: '#8a1530',
+            gold: '#d4af7a',
+            champagne: '#f0d7b0',
+            ivory: '#f4efe9',
+            rosemist: '#a99da2',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Ajustes essenciais para fluidez em WebViews (TikTok / Instagram) */
+    html, body {
+      background-color: #080609;
+      color: #f4efe9;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Altura segura para evitar pulos da barra de endereço no TikTok/Instagram */
+    .safe-viewport {
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    /* Fundo atmosférico leve em CSS puro (zero impacto na GPU/bateria) */
+    .dark-romance-bg {
+      background-color: #080609;
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(122, 18, 43, 0.42) 0%, rgba(38, 7, 16, 0.18) 48%, transparent 78%),
+        radial-gradient(ellipse 65% 40% at 50% 108%, rgba(92, 15, 34, 0.25) 0%, transparent 72%);
+    }
+
+    /* Animação suave de entrada dos elementos */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Efeito sutil de brilho dourado no botão principal */
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      45%, 100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(240, 215, 176, 0.16), transparent);
+      animation: shimmerSweep 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Sombra editorial para as capas dos livros */
+    .book-cover-shadow {
+      box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(212, 175, 122, 0.28);
+    }
+
+    /* Respeita usuários com preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up, .btn-shimmer::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="dark-romance-bg font-sans selection:bg-crimson selection:text-ivory">
+
+  <!--
+    BARRA INTELIGENTE PARA TIKTOK / INSTAGRAM
+    Aparece automaticamente apenas quando a leitora abre o link dentro do navegador
+    interno do Instagram, TikTok ou Facebook, orientando a abrir no navegador externo
+    para aproveitar o login salvo da Amazon (compra em 1 clique).
+  -->
+  <div id="webview-banner" class="hidden sticky top-0 z-40 w-full bg-velvet/95 border-b border-gold/25 px-4 py-2.5 text-xs text-ivory/90 shadow-lg">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-3">
+      <p class="leading-snug">
+        <span class="text-gold font-medium">Dica Kindle:</span> toque nos <strong class="text-champagne">3 pontinhos (⋯)</strong> e abra no navegador para comprar em 1 clique na sua conta Amazon.
+      </p>
+      <button
+        id="close-banner-btn"
+        type="button"
+        aria-label="Fechar aviso"
+        class="shrink-0 p-1.5 rounded-full text-rosemist hover:text-ivory hover:bg-white/5 transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTAINER PRINCIPAL CENTRALIZADO (MOBILE-FIRST) -->
+  <main class="safe-viewport w-full max-w-md mx-auto px-5 pt-9 pb-12 flex flex-col justify-between">
+    <div>
+
+      <!-- CABEÇALHO / IDENTIDADE DA AUTORA -->
+      <header class="text-center mb-8 animate-fade-up">
+        <!--
+          MONOGRAMA OFICIAL DE MEL VALVERDE
+          Salve a imagem do monograma na raiz como: monograma.jpg
+          Se a imagem ainda não estiver enviada, o fallback "MV" aparece automaticamente.
+        -->
+        <div class="relative inline-flex items-center justify-center mb-5">
+          <!-- Halo suave carmesim/dourado -->
+          <div class="absolute inset-0 rounded-full bg-blood/35 blur-xl scale-110 pointer-events-none"></div>
+          <div class="relative w-28 h-28 rounded-full p-[2px] bg-gradient-to-b from-champagne/85 via-gold/45 to-crimson/70 shadow-2xl">
+            <div class="relative w-full h-full rounded-full overflow-hidden bg-[#0a090a] flex items-center justify-center border border-gold/25">
+              <img
+                src="monograma.jpg"
+                alt="Monograma Mel Valverde"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full h-full object-cover scale-[1.06]"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden font-serif italic text-3xl tracking-wider text-champagne select-none">MV</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nome da Autora -->
+        <h1 class="font-serif text-4xl sm:text-[2.65rem] font-semibold tracking-wide text-ivory leading-none">
+          Mel Valverde
+        </h1>
+
+        <!-- Tagline Dark Romance -->
+        <p class="mt-2.5 font-serif italic text-lg text-champagne/90 tracking-wide">
+          Obsessão, poder e amores proibidos
+        </p>
+
+        <!-- Selo discreto Amazon & Kindle -->
+        <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.03] border border-gold/25 text-[11px] uppercase tracking-[0.18em] text-rosemist">
+          <span class="w-1.5 h-1.5 rounded-full bg-blood"></span>
+          <span>Dark Romance • Amazon &amp; Kindle</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-blood"></span>
+        </div>
+      </header>
+
+      <!-- CTA PRINCIPAL EM DESTAQUE: PÁGINA OFICIAL DA AUTORA -->
+      <section class="mb-8 animate-fade-up" style="animation-delay: 80ms;" aria-label="Página oficial da autora">
+        <a
+          href="https://www.amazon.com.br/stores/Mel-Valverde/author/B0HTZBS9V7"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-shimmer group relative block w-full overflow-hidden rounded-2xl p-[1px] bg-gradient-to-r from-gold/60 via-blood/80 to-gold/60 shadow-[0_12px_36px_-10px_rgba(138,21,48,0.65)] transition-transform duration-200 active:scale-[0.985] hover:scale-[1.01]"
+        >
+          <div class="relative rounded-[15px] bg-gradient-to-br from-[#2a0914] via-[#170910] to-[#0f080c] px-5 py-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <span class="inline-block text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne/90 mb-1">
+                ✦ Catálogo Oficial
+              </span>
+              <h2 class="font-serif text-2xl font-semibold text-ivory leading-tight">
+                Página da Autora na Amazon
+              </h2>
+              <p class="mt-1 text-xs text-rosemist leading-relaxed">
+                Siga para receber lançamentos e explore todas as obras no Kindle.
+              </p>
+            </div>
+            <div class="shrink-0 w-11 h-11 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-champagne group-hover:bg-gold group-hover:text-obsidian transition-colors duration-200">
+              <svg class="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- DIVISOR EDITORIAL -->
+      <div class="flex items-center gap-3 mb-5 animate-fade-up" style="animation-delay: 140ms;">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gold/30 to-gold/40"></div>
+        <span class="font-serif italic text-sm tracking-[0.16em] uppercase text-gold/90">
+          ✦ Obras Disponíveis ✦
+        </span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-gold/30 to-gold/40"></div>
+      </div>
+
+      <!-- LISTA DE LIVROS COM CAPAS OFICIAIS -->
+      <section class="space-y-4" aria-label="Livros de Mel Valverde na Amazon">
+
+        <!-- LIVRO 1: PACTO DE SANGUE -->
+        <a
+          href="https://www.amazon.com.br/dp/B0HSM3MZHH"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block w-full rounded-2xl bg-velvet/90 border border-gold/20 hover:border-gold/55 p-3.5 shadow-lg transition-all duration-200 active:scale-[0.985] hover:bg-[#190d14] animate-fade-up"
+          style="animation-delay: 180ms;"
+        >
+          <div class="flex items-stretch gap-4">
+            <!-- Capa na raiz: pacto-de-sangue.jpg -->
+            <div class="shrink-0 w-[82px] aspect-[2/3] rounded-xl overflow-hidden bg-gradient-to-b from-[#3d0a18] via-[#1c070e] to-obsidian book-cover-shadow relative">
+              <img
+                src="pacto-de-sangue.jpg"
+                alt="Capa do livro Pacto de Sangue — Mel Valverde"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="font-serif text-[10px] uppercase tracking-widest text-gold/80 leading-tight">Pacto de Sangue</span>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-crimson/45 border border-blood/45 text-[10px] font-medium text-champagne">
+                    Dinastia Cross &amp; Kane • Livro 1
+                  </span>
+                </div>
+                <h3 class="font-serif text-[1.4rem] font-semibold text-ivory group-hover:text-champagne transition-colors leading-tight">
+                  Pacto de Sangue
+                </h3>
+                <p class="mt-1 text-xs text-rosemist leading-relaxed">
+                  Alianças forjadas em sangue nunca são quebradas sem um preço.
+                </p>
+              </div>
+              <div class="mt-3 flex items-center justify-between text-xs font-medium text-gold">
+                <span class="inline-flex items-center gap-1.5">
+                  <span>Garantir na Amazon</span>
+                </span>
+                <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- LIVRO 2: JURAMENTO DE SAL -->
+        <a
+          href="https://www.amazon.com.br/dp/B0HTKGB67Q"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block w-full rounded-2xl bg-velvet/90 border border-gold/20 hover:border-gold/55 p-3.5 shadow-lg transition-all duration-200 active:scale-[0.985] hover:bg-[#190d14] animate-fade-up"
+          style="animation-delay: 240ms;"
+        >
+          <div class="flex items-stretch gap-4">
+            <!-- Capa na raiz: juramento-de-sal.jpg -->
+            <div class="shrink-0 w-[82px] aspect-[2/3] rounded-xl overflow-hidden bg-gradient-to-b from-[#2b151e] via-[#150a10] to-obsidian book-cover-shadow relative">
+              <img
+                src="juramento-de-sal.jpg"
+                alt="Capa do livro Juramento de Sal — Mel Valverde"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="font-serif text-[10px] uppercase tracking-widest text-gold/80 leading-tight">Juramento de Sal</span>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-crimson/45 border border-blood/45 text-[10px] font-medium text-champagne">
+                    Irmãos Ravello • Livro 1
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-[10px] text-rosemist">
+                    Máfia
+                  </span>
+                </div>
+                <h3 class="font-serif text-[1.4rem] font-semibold text-ivory group-hover:text-champagne transition-colors leading-tight">
+                  Juramento de Sal
+                </h3>
+                <p class="mt-1 text-xs text-rosemist leading-relaxed">
+                  A órfã, o chefe da máfia e um casamento arranjado.
+                </p>
+              </div>
+              <div class="mt-3 flex items-center justify-between text-xs font-medium text-gold">
+                <span>Garantir na Amazon</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- LIVRO 3: SALVATORE -->
+        <a
+          href="https://www.amazon.com.br/dp/B0HLP1ML2F"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block w-full rounded-2xl bg-velvet/90 border border-gold/20 hover:border-gold/55 p-3.5 shadow-lg transition-all duration-200 active:scale-[0.985] hover:bg-[#190d14] animate-fade-up"
+          style="animation-delay: 300ms;"
+        >
+          <div class="flex items-stretch gap-4">
+            <!-- Capa na raiz: salvatore.jpg -->
+            <div class="shrink-0 w-[82px] aspect-[2/3] rounded-xl overflow-hidden bg-gradient-to-b from-[#231024] via-[#120814] to-obsidian book-cover-shadow relative">
+              <img
+                src="salvatore.jpg"
+                alt="Capa do livro Salvatore — Mel Valverde"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="font-serif text-[10px] uppercase tracking-widest text-gold/80 leading-tight">Salvatore</span>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-crimson/45 border border-blood/45 text-[10px] font-medium text-champagne">
+                    Dark Paranormal
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/10 text-[10px] text-rosemist">
+                    Sombrio
+                  </span>
+                </div>
+                <h3 class="font-serif text-[1.4rem] font-semibold text-ivory group-hover:text-champagne transition-colors leading-tight">
+                  Salvatore
+                </h3>
+                <p class="mt-1 text-xs text-rosemist leading-relaxed">
+                  Um romance dark paranormal onde a salvação tem um rosto perigoso.
+                </p>
+              </div>
+              <div class="mt-3 flex items-center justify-between text-xs font-medium text-gold">
+                <span>Garantir na Amazon</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- LIVRO 4: PRINCESA VULGAR -->
+        <a
+          href="https://www.amazon.com.br/dp/B0HRXFXCL7"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block w-full rounded-2xl bg-velvet/90 border border-gold/20 hover:border-gold/55 p-3.5 shadow-lg transition-all duration-200 active:scale-[0.985] hover:bg-[#190d14] animate-fade-up"
+          style="animation-delay: 360ms;"
+        >
+          <div class="flex items-stretch gap-4">
+            <!-- Capa na raiz: princesa-vulgar.jpg -->
+            <div class="shrink-0 w-[82px] aspect-[2/3] rounded-xl overflow-hidden bg-gradient-to-b from-[#33131b] via-[#18090e] to-obsidian book-cover-shadow relative">
+              <img
+                src="princesa-vulgar.jpg"
+                alt="Capa do livro Princesa Vulgar — Mel Valverde"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="font-serif text-[10px] uppercase tracking-widest text-gold/80 leading-tight">Princesa Vulgar</span>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-crimson/45 border border-blood/45 text-[10px] font-medium text-champagne">
+                    Uma Vulgar Entre as Feras • Livro 1
+                  </span>
+                </div>
+                <h3 class="font-serif text-[1.4rem] font-semibold text-ivory group-hover:text-champagne transition-colors leading-tight">
+                  Princesa Vulgar
+                </h3>
+                <p class="mt-1 text-xs text-rosemist leading-relaxed">
+                  Metamorfos, cativeiro e a coroa que ninguém ousou reivindicar.
+                </p>
+              </div>
+              <div class="mt-3 flex items-center justify-between text-xs font-medium text-gold">
+                <span>Garantir na Amazon</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+      </section>
+    </div>
+
+    <!-- AÇÃO SECUNDÁRIA E RODAPÉ -->
+    <footer class="mt-10 pt-6 border-t border-gold/15 text-center animate-fade-up" style="animation-delay: 420ms;">
+      <button
+        id="share-btn"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-gold/25 text-xs font-medium text-ivory/90 transition-all duration-200 active:scale-95"
+      >
+        <svg class="w-4 h-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+        <span id="share-btn-text">Indicar para uma leitora</span>
+      </button>
+
+      <p class="mt-6 text-[11px] tracking-widest uppercase text-rosemist/70">
+        © <span id="current-year">2026</span> Mel Valverde • Dark Romance
+      </p>
+    </footer>
+  </main>
+
+  <!-- TOAST DISCRETO PARA FEEDBACK DE CÓPIA (SEM ALERT) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-velvet border border-gold/40 text-xs font-medium text-champagne shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    Link copiado! Pronto para compartilhar.
+  </div>
+
+  <!-- SCRIPT ULTRA-LEVE PARA WEBVIEW (TIKTOK/INSTAGRAM) E COMPARTILHAMENTO -->
+  <script>
+    (function () {
+      try {
+        // 1. Atualiza o ano automaticamente no rodapé
+        var yearEl = document.getElementById('current-year');
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        // 2. Detecta navegadores internos (Instagram, TikTok, Facebook)
+        var ua = navigator.userAgent || '';
+        var isInAppBrowser = /Instagram|TikTok|BytedanceWebview|musical_ly|FBAN|FBAV/i.test(ua);
+        var banner = document.getElementById('webview-banner');
+        var closeBtn = document.getElementById('close-banner-btn');
+
+        if (isInAppBrowser && banner) {
+          banner.classList.remove('hidden');
+        }
+
+        if (closeBtn && banner) {
+          closeBtn.addEventListener('click', function () {
+            banner.classList.add('hidden');
+          });
+        }
+
+        // 3. Botão de compartilhar / copiar link com fallback compatível com WebViews
+        var shareBtn = document.getElementById('share-btn');
+        var toast = document.getElementById('toast');
+        var toastTimer = null;
+
+        function showToast(message) {
+          if (!toast) return;
+          toast.textContent = message;
+          toast.classList.remove('opacity-0');
+          toast.classList.add('opacity-100');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove('opacity-100');
+            toast.classList.add('opacity-0');
+          }, 2600);
+        }
+
+        function copyPageUrl() {
+          var url = window.location.href;
+          var tempInput = document.createElement('textarea');
+          tempInput.value = url;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          tempInput.setSelectionRange(0, 99999);
+          var copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch (err) {
+            copied = false;
+          }
+          document.body.removeChild(tempInput);
+
+          if (copied) {
+            showToast('Link copiado! Pronto para enviar.');
+          } else {
+            showToast('Copie o endereço na barra acima para compartilhar.');
+          }
+        }
+
+        if (shareBtn) {
+          shareBtn.addEventListener('click', function () {
+            if (navigator.share && !isInAppBrowser) {
+              navigator.share({
+                title: 'Mel Valverde • Dark Romance',
+                text: 'Conheça os livros de Dark Romance de Mel Valverde na Amazon:',
+                url: window.location.href
+              }).catch(function () {
+                // Silencioso caso a leitora cancele
+              });
+            } else {
+              copyPageUrl();
+            }
+          });
+        }
+      } catch (e) {
+        // Silencioso para garantir que os links sempre funcionem
+      }
+    })();
+  </script>
+</body>
+</html>
